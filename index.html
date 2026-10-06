@@ -1804,6 +1804,14 @@ const IC={edit:'<svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill=
 function localDateKey(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 // وقت بصيغة ISO مع فرق التوقيت المحلي، مثال: 2026-10-06T08:45:55+03:00
 function localISO(d=new Date()){const p=n=>String(n).padStart(2,'0');const off=-d.getTimezoneOffset(),sg=off>=0?'+':'-',a=Math.abs(off);return localDateKey(d)+'T'+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())+sg+p(Math.floor(a/60))+':'+p(a%60)}
+// جوجل شيت بيحوّل عمود التاريخ لـ Date، فبيرجع "2026-10-05T21:00:00.000Z" بدل "2026-10-06".
+// بنطلّع تاريخ اليوم المحلي من وقت التسجيل نفسه، ولو مش موجود من عمود التاريخ.
+function attDateKey(rawDate,rawTime){
+  if(rawTime){const t=new Date(rawTime);if(!isNaN(t))return localDateKey(t)}
+  const s=String(rawDate||'').trim();
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+  const d=new Date(s);return isNaN(d)?s.slice(0,10):localDateKey(d);
+}
 // ═══ CONFIG ═══
 const GS_URL='https://script.google.com/macros/s/AKfycbw9zY_9NF1zzjIZM-Pt3pBL1mcan-6XWJoamYvFsMOSNlf7vVCnWy-qkG_0uhBVg1J_/exec';
 const REC_URL='https://script.google.com/macros/s/AKfycbw9zY_9NF1zzjIZM-Pt3pBL1mcan-6XWJoamYvFsMOSNlf7vVCnWy-qkG_0uhBVg1J_/exec';
@@ -2001,7 +2009,7 @@ function rowToPair(row){if(!row||!row[0])return null;return{id:String(row[0]),so
 function rowToInvoice(row){if(!row||!row[0])return null;return{id:String(row[0]),leadId:String(row[1]||''),leadName:String(row[2]||''),requestedBy:String(row[3]||''),requestedByID:String(row[4]||''),requestText:String(row[5]||''),pdfUrl:String(row[6]||''),status:String(row[7]||'pending'),date:String(row[8]||''),adminNote:String(row[9]||''),kind:String(row[10]||'request'),invoiceNumber:String(row[11]||''),salesEmpName:String(row[12]||''),socialEmpName:String(row[13]||''),total:parseFloat(row[14])||0,clientJson:String(row[15]||''),itemsJson:String(row[16]||'')}}
 function rowToVisit(row){if(!row||!row[0])return null;return{id:String(row[0]),leadId:String(row[1]||''),leadName:String(row[2]||''),visitDate:String(row[3]||''),visited:String(row[4]||'no'),addedBy:String(row[5]||''),date:String(row[6]||'')}}
 function rowToComment(row){if(!row||!row[0])return null;return{id:String(row[0]),leadId:String(row[1]||''),authorId:String(row[2]||''),authorName:String(row[3]||''),text:String(row[4]||''),date:String(row[5]||'')}}
-function rowToAttendance(row){if(!row||!row[0])return null;return{id:String(row[0]),empId:String(row[1]||''),empName:String(row[2]||''),date:String(row[3]||''),time:String(row[4]||''),branch:String(row[5]||'tanta'),lat:row[6]!==undefined&&row[6]!==''?parseFloat(row[6]):null,lng:row[7]!==undefined&&row[7]!==''?parseFloat(row[7]):null}}
+function rowToAttendance(row){if(!row||!row[0])return null;return{id:String(row[0]),empId:String(row[1]||''),empName:String(row[2]||''),date:attDateKey(row[3],row[4]),time:String(row[4]||''),branch:String(row[5]||'tanta'),lat:row[6]!==undefined&&row[6]!==''?parseFloat(row[6]):null,lng:row[7]!==undefined&&row[7]!==''?parseFloat(row[7]):null}}
 
 // ═══ SYNC ═══
 // بيحمّل نسخة محفوظة محليًا (آخر مزامنة ناجحة) فورًا، قبل ما نستنى الشبكة — عشان
