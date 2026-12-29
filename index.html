@@ -1905,8 +1905,13 @@ function getDigitIndex(){
   return _digitIndex;
 }
 function findExactDuplicate(val,excludeId){
-  // Auto-blocking disabled by request — duplicates are now managed manually via Google Sheet.
-  // (scanAllDuplicates() below still works for anyone who wants to review the Duplicates page.)
+  const key=last8(digitsOnly(val));
+  if(!key)return null;
+  for(const hit of getDigitIndex().get(key)||[]){
+    if(hit.id===excludeId)continue;
+    const lead=STATE.leads.find(l=>l.id===hit.id);
+    if(lead)return lead;
+  }
   return null;
 }
 function scanAllDuplicates(){
@@ -1983,6 +1988,12 @@ async function gsGet(action,extra=''){
 }
 async function gsPost(body){
   try{await fetch(GS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}catch(e){}
+}
+// Same as gsPost but reads the server's answer. text/plain keeps it a simple request (no CORS preflight).
+async function gsPostRead(body){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),45000);
+  try{const r=await fetch(GS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:ctl.signal});return await r.json()}
+  finally{clearTimeout(t)}
 }
 async function gsPostRec(params){
   return new Promise((resolve)=>{
@@ -2277,7 +2288,9 @@ function getField(id){const e=document.getElementById(id);return e?e.value.trim(
 let nlContactMethod='phone';
 function setContactMethod(m){nlContactMethod=m;document.getElementById('nl-cm-phone').classList.toggle('active',m==='phone');document.getElementById('nl-cm-email').classList.toggle('active',m==='email');document.getElementById('nl-phone-req').style.display=m==='phone'?'':'none';document.getElementById('nl-email-req').style.display=m==='email'?'':'none'}
 function isValidEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
+let _savingLead=false,_retryLead=null;
 async function saveLead(){
+  if(_savingLead)return;
   const name=getField('nl-name'),phone=getField('nl-phone'),country=getField('nl-country');
   const branchVal=getField('nl-branch')||'tanta';
   const salesEmpId=getField('nl-sales-emp'),socialEmpId=getField('nl-social-emp');
@@ -2296,10 +2309,27 @@ async function saveLead(){
   if(wa&&!isValidPhone(wa)){toast('رقم الواتساب غير صحيح — يبدأ بـ 00','error');return}
   if(wa){const dupWa=findExactDuplicate(wa,null);if(dupWa){showDupBlock(`"${wa}" → <strong>${dupWa.name}</strong>`);blockSaveBtn(true);toast('رقم واتساب مكرر!','error');logDuplicate(name,dupWa.name,'Fuzzy WA Match');return}}
   const branch=getField('nl-branch')||'tanta';
-  const lead={id:genId('EG'),name,company:getField('nl-company'),phone,phone2:'',whatsapp:wa,email:getField('nl-email'),country,city:'',btype:'',product:'',source:getField('nl-source'),socialEmp:socialEmpId,salesEmp:salesEmpId,status:getField('nl-status')||'New',response:'No Response',priority:'Medium',deal:0,notes:getField('nl-notes'),samples:'no',sampleResult:'',followup:'',added:new Date().toISOString(),updated:new Date().toISOString(),branch};
-  STATE.leads.unshift(lead);
+  // Retrying the same number after a connection failure reuses the ID, so the server won't add it twice.
+  const retryKey=phone+'|'+wa+'|'+emailVal;
+  const lead={id:_retryLead&&_retryLead.key===retryKey?_retryLead.id:genId('EG'),name,company:getField('nl-company'),phone,phone2:'',whatsapp:wa,email:getField('nl-email'),country,city:'',btype:'',product:'',source:getField('nl-source'),socialEmp:socialEmpId,salesEmp:salesEmpId,status:getField('nl-status')||'New',response:'No Response',priority:'Medium',deal:0,notes:getField('nl-notes'),samples:'no',sampleResult:'',followup:'',added:new Date().toISOString(),updated:new Date().toISOString(),branch};
   toast('Saving...','');
-  await gsPost({action:'appendLead',row:leadToRow(lead),branch});
+  let res;
+  _savingLead=true;blockSaveBtn(true);
+  try{res=await gsPostRead({action:'appendLead',checkDup:true,row:leadToRow(lead),branch})}
+  catch(e){res=null}
+  finally{_savingLead=false;blockSaveBtn(false)}
+  if(!res||!res.ok){
+    if(res&&res.duplicate){
+      _retryLead=null;
+      const who=document.createElement('span');who.textContent=res.name+(res.company?' ('+res.company+')':'');
+      showDupBlock(`"${phone||wa}" → <strong>${who.innerHTML}</strong>`);blockSaveBtn(true);toast('رقم مكرر!','error');
+      logDuplicate(name,res.name,'Server Phone Match');syncNow(true);return;
+    }
+    _retryLead={key:retryKey,id:lead.id};
+    toast('مقدرناش نتأكد إن الليد اتحفظ — دوس حفظ تاني','error');return;
+  }
+  _retryLead=null;
+  STATE.leads.unshift(lead);
   setLeadExtra(lead,{assignedAt:lead.added});
   if(lead.status!=='New')logStatusChange(lead,'New',lead.status);
   addNotification('success','New Lead: '+name,'Country: '+country);
@@ -2540,10 +2570,12 @@ async function updateLead(){
   const phone=document.getElementById('el-phone').value.trim();
   if(!name){toast('Name required','error');return}
   if(!phone){toast('Phone required','error');return}
-  const dup=findExactDuplicate(phone,id);if(dup){toast(''+dup.name,'error');return}
   const wa=document.getElementById('el-whatsapp').value.trim();
-  if(wa){const dupWa=findExactDuplicate(wa,id);if(dupWa){toast(''+dupWa.name,'error');return}}
   const i=STATE.leads.findIndex(l=>l.id===id);if(i<0)return;
+  // Only check numbers that were changed, so leads that were already duplicated stay editable.
+  const numChanged=(a,b)=>digitsOnly(String(a||''))!==digitsOnly(String(b||''));
+  if(numChanged(phone,STATE.leads[i].phone)){const dup=findExactDuplicate(phone,id);if(dup){toast('رقم مكرر — موجود عند: '+dup.name,'error');return}}
+  if(wa&&numChanged(wa,STATE.leads[i].whatsapp)){const dupWa=findExactDuplicate(wa,id);if(dupWa){toast('رقم واتساب مكرر — موجود عند: '+dupWa.name,'error');return}}
   const newStatus=document.getElementById('el-status').value,lostReason=document.getElementById('el-lost-reason').value;
   if(newStatus==='Closed Lost'&&!lostReason){toast('اختر سبب الرفض ','error');return}
   const old={...STATE.leads[i]};

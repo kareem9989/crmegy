@@ -210,6 +210,41 @@ function doGet(e) {
   return ContentService.createTextOutput(output).setMimeType(mime);
 }
 
+// ═══ منع الليدز المكررة لحظة الحفظ ═══
+function dupKey(v) {
+  const d = String(v === null || v === undefined ? '' : v).replace(/[^\d]/g, '');
+  return d.length >= 8 ? d.slice(-8) : '';
+}
+
+// بيضيف الليد بعد ما يتأكد من الشيت نفسه إن الرقم مش موجود في طنطا أو القاهرة.
+// الـ Lock بيخلي طلبات الحفظ تدخل واحد واحد، فلو اتنين حفظوا نفس الرقم في نفس اللحظة التاني بيترفض.
+function appendLeadChecked(ss, branch, row) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const keys = [dupKey(row[3]), dupKey(row[5])].filter(String);
+    const sheets = [SHEETS.LEADS, SHEETS.LEADS_CAIRO];
+    for (let n = 0; n < sheets.length; n++) {
+      const s = getSheet(ss, sheets[n]);
+      const last = s.getLastRow();
+      if (last < 2) continue;
+      const d = s.getRange(2, 1, last - 1, 6).getValues(); // ID, Name, Company, Phone, Phone2, WhatsApp
+      for (let i = 0; i < d.length; i++) {
+        // نفس الليد اتحفظ قبل كده (إعادة محاولة بعد مشكلة في النت) — منضيفوش تاني
+        if (String(d[i][0]) === String(row[0])) return { ok: true };
+        if (keys.indexOf(dupKey(d[i][3])) !== -1 || keys.indexOf(dupKey(d[i][5])) !== -1) {
+          return { ok: false, duplicate: true, name: String(d[i][1] || ''), company: String(d[i][2] || '') };
+        }
+      }
+    }
+    getSheet(ss, leadSheetName(branch)).appendRow(row);
+    SpreadsheetApp.flush();
+    return { ok: true };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 // ═══ doPost ═══
 function doPost(e) {
   // ⬇️ إضافة التقارير (Activities/StatusHistory/Targets/Snapshots/Settings) — لازم تفضل أول سطر
@@ -219,6 +254,13 @@ function doPost(e) {
   const action = body.action;
   try {
     // ─── Leads (branch: 'cairo' يكتب في Leads_Cairo، غير كده Leads العادي/طنطا) ───
+    if (action === 'appendLead' && body.checkDup) {
+      const res = appendLeadChecked(ss, body.branch, body.row);
+      if (res.ok) invalidateGetAllCache();
+      return ContentService
+        .createTextOutput(JSON.stringify(res))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
     if      (action === 'appendLead')    getSheet(ss, leadSheetName(body.branch)).appendRow(body.row);
     else if (action === 'updateLead')    updateRowById(ss, leadSheetName(body.branch), body.id, body.row);
     else if (action === 'deleteLead')    deleteRowById(ss, leadSheetName(body.branch), body.id);
