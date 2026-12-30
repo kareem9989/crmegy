@@ -413,6 +413,42 @@ tr.qn-tr td{padding-top:0!important;border-top:none!important;max-width:none!imp
 .itab:hover,.stab:hover,.er-mode-tab:hover,.ltab:hover{color:var(--text)}
 .itab.active,.stab.active,.er-mode-tab.active,.ltab.active{background:var(--surface);color:var(--text);box-shadow:var(--shadow);font-weight:600}
 body.dark-mode .itab.active,body.dark-mode .stab.active,body.dark-mode .er-mode-tab.active,body.dark-mode .ltab.active{background:var(--border2)}
+/* new data + follow-up */
+.fu-nav{display:none!important}
+body.is-admin .fu-nav,body.is-sales .fu-nav{display:flex!important}
+.dt-sum{font-size:13px;color:var(--text2);margin-bottom:12px}
+.dt-sum b{color:var(--text)}
+.dt-list{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.dt-row{display:grid;grid-template-columns:minmax(190px,1.1fr) minmax(250px,1.3fr) minmax(240px,1.5fr);gap:16px;align-items:start;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:14px 16px;box-shadow:var(--shadow-sm)}
+.dt-name{font-weight:600;font-size:14px;color:var(--text)}
+.dt-meta{font-size:12px;color:var(--text3);margin-top:2px}
+.dt-last{font-size:12.5px;color:var(--text2);margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.dt-row .qs{direction:ltr;justify-content:flex-end;flex-wrap:wrap}
+.dt-note{display:flex;gap:8px;align-items:flex-end}
+.dt-note textarea{flex:1;min-width:0;min-height:44px;border:1px solid var(--border2);border-radius:8px;padding:8px 10px;font:inherit;font-size:13px;background:var(--surface);color:var(--text);resize:vertical;outline:none}
+.dt-note textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-ring)}
+.dt-said{font-size:13px;color:var(--text);margin-bottom:8px;overflow-wrap:anywhere}
+.dt-said small{color:var(--text3)}
+.dt-empty{text-align:center;padding:36px 16px;color:var(--text2);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl)}
+.fu-prog{height:8px;border-radius:4px;background:var(--surface2);overflow:hidden;margin:8px 0 14px}
+.fu-prog i{display:block;height:100%;background:var(--green)}
+#fu-team th,#fu-team td{text-align:right}
+@media(max-width:900px){.dt-row{grid-template-columns:1fr;gap:12px}}
+/* samples */
+#page-samples .smp-table th,#page-samples .smp-table td{text-align:right}
+.smp-table td{vertical-align:middle}
+.smp-search input{padding:10px 14px!important}
+.smp-date{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text2);border:1px solid var(--border2);border-radius:8px;padding:4px 10px;background:var(--surface)}
+.smp-date input{border:none;background:transparent;color:var(--text);font:inherit;outline:none}
+.smp-items{display:flex;flex-wrap:wrap;gap:6px}
+.smp-chip{display:inline-flex;align-items:center;gap:6px;background:var(--brand-soft);color:var(--brand);border-radius:6px;padding:3px 9px;font-size:12.5px;font-weight:600}
+.smp-chip button{border:none;background:none;color:inherit;cursor:pointer;font-size:15px;line-height:1;padding:0}
+.smp-dd{display:none;position:absolute;top:100%;right:0;left:0;z-index:5;background:var(--surface);border:1px solid var(--border2);border-radius:8px;box-shadow:var(--shadow-md);max-height:230px;overflow:auto}
+.smp-dd div{padding:9px 12px;cursor:pointer;font-size:13px;border-bottom:1px solid var(--border)}
+.smp-dd div:hover{background:var(--surface2)}
+.smp-dd small{color:var(--text3)}
+.smp-lead-info{font-size:12.5px;color:var(--text2)}
+.smp-phone{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 /* duplicates */
 .dup-suspect-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--red);border-radius:var(--radius-xl);padding:16px;margin-bottom:10px;box-shadow:var(--shadow-sm)}
 .dup-suspect-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px}
@@ -913,9 +949,12 @@ body.dark-mode .brandmark-auto{background-image:var(--logo-white)}
       <div class="nav-item active" onclick="nav('dashboard',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="label">Dashboard</span></div>
       <div class="nav-item" onclick="nav('notifications',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="label">Notifications</span><span class="badge" id="notif-badge" style="display:none">0</span></div>
       <div class="nav-section-label">Leads</div>
+      <div class="nav-item" onclick="nav('newdata',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="label">الداتا الجديدة</span></div>
+      <div class="nav-item fu-nav" onclick="nav('followup',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span class="label">متابعة الداتا</span></div>
       <div class="nav-item" onclick="nav('leads',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="label">Lead Database</span></div>
       <div class="nav-item" onclick="nav('addlead',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg><span class="label">Add Lead</span></div>
       <div class="nav-item admin-only" onclick="nav('duplicates',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span class="label">Duplicates</span><span class="badge" id="dup-nav-badge" style="display:none">!</span></div>
+      <div class="nav-item" onclick="nav('samples',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span class="label">Samples</span></div>
       <div class="nav-section-label">Teams</div>
       <div class="nav-item" onclick="nav('sales',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span class="label">Sales Team</span></div>
       <div class="nav-item" onclick="nav('social',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 11.8a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="label">Social Media</span></div>
@@ -1056,6 +1095,51 @@ body.dark-mode .brandmark-auto{background-image:var(--logo-white)}
             <button class="btn btn-gold" id="save-lead-btn" onclick="saveLead()" style="flex:1;justify-content:center">Save Lead</button>
           </div>
         </div>
+      </div>
+
+      <!-- NEW DATA -->
+      <div class="page" id="page-newdata" dir="rtl">
+        <div class="section-title">الداتا الجديدة</div>
+        <div class="filter-row">
+          <div class="day-pick"><button type="button" class="btn btn-ghost btn-sm" onclick="ndShift(-1)" title="اليوم اللي قبله">السابق</button><input type="date" id="nd-day" onchange="_ndPage=1;renderNewData()"><button type="button" class="btn btn-ghost btn-sm" onclick="ndShift(1)" title="اليوم اللي بعده">التالي</button></div>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('nd-day').value='';_ndPage=1;renderNewData()">النهارده</button>
+          <select id="nd-state" onchange="_ndPage=1;renderNewData()"><option value="">الكل</option><option value="todo">من غير كومنت</option><option value="done">اتكتب كومنت</option></select>
+          <select id="nd-emp" class="admin-only-card" onchange="_ndPage=1;renderNewData()"></select>
+        </div>
+        <div class="dt-sum" id="nd-sum"></div>
+        <div id="nd-list" class="dt-list"></div>
+        <div class="pagination"><span class="page-info"></span><div class="page-btns" id="nd-pages"></div></div>
+      </div>
+
+      <!-- FOLLOW-UP -->
+      <div class="page" id="page-followup" dir="rtl">
+        <div class="section-title">متابعة الداتا</div>
+        <div id="fu-team" class="admin-only-card"></div>
+        <div id="fu-body"></div>
+      </div>
+
+      <!-- SAMPLES -->
+      <div class="page" id="page-samples" dir="rtl">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+          <div class="section-title" style="margin-bottom:0">عينات العملاء</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-outline btn-sm" onclick="smpExport()">تنزيل Excel</button>
+            <button class="btn btn-outline btn-sm" onclick="smpPrint()">تقرير العينات</button>
+            <button class="btn btn-gold btn-sm" onclick="openSample()">+ تسجيل عينة</button>
+          </div>
+        </div>
+        <div class="kpi-grid" id="smp-kpis"></div>
+        <div class="search-wrap smp-search"><input id="smp-q" placeholder="ابحث بالاسم أو الرقم أو الصنف..." oninput="_smpPage=1;renderSamples()"></div>
+        <div class="filter-row">
+          <select id="smp-f-status" onchange="_smpPage=1;renderSamples()"><option value="">كل الحالات</option><option value="received">وصلت</option><option value="sent">في الطريق</option><option value="missing">محتاجة تفاصيل</option></select>
+          <select id="smp-f-country" onchange="_smpPage=1;renderSamples()"></select>
+          <select id="smp-f-emp" class="admin-only-card" onchange="_smpPage=1;renderSamples()"></select>
+          <label class="smp-date">من <input type="date" id="smp-from" onchange="_smpPage=1;renderSamples()"></label>
+          <label class="smp-date">إلى <input type="date" id="smp-to" onchange="_smpPage=1;renderSamples()"></label>
+          <button class="btn btn-ghost btn-sm" onclick="smpClear()">مسح الفلاتر</button>
+        </div>
+        <div class="table-wrap"><table class="smp-table"><thead><tr><th>العميل</th><th>البلد</th><th>الرقم</th><th>العينات</th><th>الحالة</th><th>التاريخ</th><th>المبيعات</th><th></th></tr></thead><tbody id="smp-tbody"></tbody></table></div>
+        <div class="pagination"><span class="page-info" id="smp-count"></span><div class="page-btns" id="smp-pages"></div></div>
       </div>
 
       <!-- DUPLICATES -->
@@ -1461,11 +1545,14 @@ body.dark-mode .brandmark-auto{background-image:var(--logo-white)}
 <div class="mob-more-drawer" id="mob-more-drawer" style="display:none">
   <div class="mob-drawer-title">More Options</div>
   <div class="mob-drawer-grid">
+    <div class="mob-drawer-item" onclick="closeMobMore();nav('newdata',null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="mob-drawer-label">الداتا الجديدة</span></div>
+    <div class="mob-drawer-item fu-nav" onclick="closeMobMore();nav('followup',null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span class="mob-drawer-label">متابعة الداتا</span></div>
     <div class="mob-drawer-item" onclick="closeMobMore();nav('sales',null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span class="mob-drawer-label">Sales Team</span></div>
     <div class="mob-drawer-item" onclick="closeMobMore();nav('social',null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 11.8a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="mob-drawer-label">Social Media</span></div>
     <div class="mob-drawer-item" onclick="closeMobMore();nav('recruiters',null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="mob-drawer-label">Recruiters</span></div>
     <div class="mob-drawer-item" onclick="closeMobMore();nav('reports',null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="mob-drawer-label">Analytics</span></div>
     <div class="mob-drawer-item" onclick="closeMobMore();nav('weeklyreport',null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="mob-drawer-label">Weekly Report</span></div>
+    <div class="mob-drawer-item" onclick="closeMobMore();nav('samples',null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span class="mob-drawer-label">Samples</span></div>
     <div class="mob-drawer-item" onclick="closeMobMore();nav('invoices',null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="mob-drawer-label">Invoices</span></div>
     <div class="mob-drawer-item" onclick="closeMobMore();nav('teamlink',null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span class="mob-drawer-label">Team Link</span></div>
     <div class="mob-drawer-item admin-only" style="display:none" onclick="closeMobMore();nav('duplicates',null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span class="mob-drawer-label">Duplicates</span></div>
@@ -1723,6 +1810,29 @@ body.dark-mode .brandmark-auto{background-image:var(--logo-white)}
   </div>
 </div>
 
+<div class="modal-overlay" id="sample-modal">
+  <div class="modal" dir="rtl">
+    <div class="modal-header"><div class="modal-title" id="smp-m-title">تسجيل عينة</div><button class="modal-close" onclick="closeModal('sample-modal')"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div class="field" style="margin-bottom:14px;position:relative"><label>العميل <span class="req">*</span></label>
+      <input id="smp-lead-q" placeholder="اكتب اسم العميل أو رقمه" autocomplete="off" oninput="smpSuggest()">
+      <div id="smp-lead-dd" class="smp-dd"></div>
+      <div id="smp-lead-info" class="smp-lead-info"></div>
+    </div>
+    <div class="field" style="margin-bottom:14px"><label>العينات <span class="req">*</span></label>
+      <div style="display:flex;gap:8px"><input id="smp-item" list="smp-items-list" placeholder="اسم الصنف، وبعدها Enter" style="flex:1;min-width:0" onkeydown="if(event.key==='Enter'){event.preventDefault();smpAddItem()}"><button type="button" class="btn btn-outline btn-sm" onclick="smpAddItem()">إضافة</button></div>
+      <datalist id="smp-items-list"></datalist>
+      <div id="smp-items" class="smp-items"></div>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label>الحالة</label><select id="smp-status" onchange="smpStatusUI()"><option value="sent">في الطريق</option><option value="received">وصلت</option></select></div>
+      <div class="field"><label>تاريخ الإرسال</label><input type="date" id="smp-sent"></div>
+      <div class="field" id="smp-rec-wrap"><label>تاريخ الوصول</label><input type="date" id="smp-received"></div>
+    </div>
+    <div class="field" style="margin-top:14px"><label>ملاحظات</label><textarea id="smp-note" style="min-height:60px"></textarea></div>
+    <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('sample-modal')">إلغاء</button><button class="btn btn-gold" id="smp-save" onclick="saveSample()">حفظ</button></div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="merge-modal">
   <div class="modal" style="max-width:480px">
     <div class="modal-header"><div class="modal-title">Merge Leads</div><button class="modal-close" onclick="closeModal('merge-modal')"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
@@ -1843,8 +1953,8 @@ const REC_URL='https://script.google.com/macros/s/AKfycbw9zY_9NF1zzjIZM-Pt3pBL1m
 const ADMIN_CODE='EgyGulf2024';
 
 // ═══ STATE ═══
-let STATE={leads:[],employees:[],pairs:[],notifications:[],dupLog:[],dupStats:{today:0,total:0,merged:0,pending:0},invoices:[],visits:[],comments:[],recruiters:[],attendance:[],activities:[],statusHistory:[],targets:{},snapshots:[],settings:{},leadExtras:{},addonOk:false};
-const LS={get:(k,d=[])=>{try{return JSON.parse(localStorage.getItem('eg_'+k))||d}catch{return d}},set:(k,v)=>localStorage.setItem('eg_'+k,JSON.stringify(v))};
+let STATE={samples:[],samplesOk:false,leads:[],employees:[],pairs:[],notifications:[],dupLog:[],dupStats:{today:0,total:0,merged:0,pending:0},invoices:[],visits:[],comments:[],recruiters:[],attendance:[],activities:[],statusHistory:[],targets:{},snapshots:[],settings:{},leadExtras:{},addonOk:false};
+const LS={get:(k,d=[])=>{try{return JSON.parse(localStorage.getItem('eg_'+k))||d}catch{return d}},set:(k,v)=>{try{localStorage.setItem('eg_'+k,JSON.stringify(v))}catch(e){}}};
 let SESSION={user:null,role:null,empId:null};
 function getSession(){try{return JSON.parse(sessionStorage.getItem('eg_sess'))||null}catch{return null}}
 function setSession(o){sessionStorage.setItem('eg_sess',JSON.stringify(o));SESSION=o}
@@ -2101,7 +2211,7 @@ async function syncNow(silent=false){
     STATE.recruiters=LS.get('recruiters',[]);
     await syncReportData();
     if(SESSION.user)autoSnapshotLastWeek();
-    setSyncIndicator('ok');updateSyncStatus();updateDupNavBadge();
+    setSyncIndicator('ok');updateSyncStatus();updateDupNavBadge();_fuSynced=true;if(SESSION.user&&currentPage==='samples')renderSamples();if(SESSION.user)refreshDataTabs();
     if(!silent)toast('Synced — '+STATE.leads.length+' leads','success');
     return true;
   }catch(e){
@@ -2145,7 +2255,7 @@ function doAdminLogin(){const pass=document.getElementById('l-admin-pass');if(!p
 function showLoginErr(msg){const el=document.getElementById('lerr');el.textContent=msg;el.style.display='block'}
 function enterApp(){
   const ls=document.getElementById('login-screen');ls.style.opacity='0';ls.style.transition='opacity .4s';setTimeout(()=>ls.classList.add('hidden'),400);
-  document.body.classList.remove('is-admin','is-recruiter');
+  document.body.classList.remove('is-admin','is-recruiter','is-sales');
   if(isAdmin()){document.body.classList.add('is-admin');const mi=document.getElementById('mob-admin-item');if(mi)mi.style.display='flex'}
   const initials=SESSION.user.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
   const av=document.getElementById('sidebar-user-avatar'),nm=document.getElementById('sidebar-user-name'),rl=document.getElementById('sidebar-user-role');
@@ -2154,6 +2264,7 @@ function enterApp(){
   if(av){av.textContent=initials;av.style.background=isAdmin()?'linear-gradient(135deg,var(--gold),#e09500)':actualRole==='recruiter'?'linear-gradient(135deg,var(--cyan),#008fa6)':'linear-gradient(135deg,#7c3aed,#5b21b6)'}
   if(nm)nm.textContent=SESSION.user;
   if(rl)rl.textContent=isAdmin()?'Admin':actualRole==='recruiter'?'Recruiter':'Employee';
+  if(actualRole==='sales')document.body.classList.add('is-sales');
   recordAttendanceIfNeeded();
   if(actualRole==='recruiter'){
     document.body.classList.add('is-recruiter');
@@ -2224,7 +2335,7 @@ function closeMobMore(){document.getElementById('mob-more-overlay').classList.re
 function setMobNav(page){document.querySelectorAll('.mob-nav-item').forEach(n=>n.classList.remove('active'));const el=document.getElementById('mobnav-'+page);if(el)el.classList.add('active')}
 
 // ═══ NAV ═══
-const pageNames={dashboard:'Dashboard',leads:'Lead Database',addlead:'Add New Lead',duplicates:'Duplicate Engine',sales:'Sales Team',social:'Social Media',teamlink:'Team Linking',attendance:'Attendance',recruiters:'Recruiters',leaderboard:'Leaderboard',reports:'Analytics',notifications:'Notifications',admin:'Admin Panel',invoices:'Invoices',weeklyreport:'Performance Report'};
+const pageNames={dashboard:'Dashboard',leads:'Lead Database',addlead:'Add New Lead',duplicates:'Duplicate Engine',sales:'Sales Team',social:'Social Media',teamlink:'Team Linking',attendance:'Attendance',recruiters:'Recruiters',leaderboard:'Leaderboard',reports:'Analytics',notifications:'Notifications',admin:'Admin Panel',invoices:'Invoices',samples:'Samples',newdata:'الداتا الجديدة',followup:'متابعة الداتا',weeklyreport:'Performance Report'};
 var currentPage='dashboard';
 function nav(page,el){
   currentPage=page;
@@ -2253,6 +2364,9 @@ function renderPage(p){
   if(p==='addlead'){resetDupBlock();const b=document.getElementById('nl-branch');if(b){const me=STATE.employees.find(e=>e.id===SESSION.empId);b.value=me&&me.team==='cairo'?'cairo':'tanta'}populateLeadFormSelects()}
   if(p==='invoices')renderInvoicesPage();
   if(p==='weeklyreport')initWeeklyReport();
+  if(p==='samples')renderSamples();
+  if(p==='newdata')renderNewData();
+  if(p==='followup')renderFollowup();
 }
 
 // ═══ DUP BLOCK UI ═══
@@ -2408,10 +2522,10 @@ async function saveLeadQuick(lead){
   await gsPost({action:'updateLead',id:lead.id,row:leadToRow(lead),branch:leadBranch(lead)});
 }
 async function quickStatus(id,status){
-  const lead=STATE.leads.find(l=>l.id===id);if(!lead||!status||lead.status===status){renderLeadTable();return}
+  const lead=STATE.leads.find(l=>l.id===id);if(!lead||!status||lead.status===status){refreshLeadViews();return}
   if(status==='Closed Lost'){openActivityModal(id);const st=document.getElementById('act-status');if(st){st.value='Closed Lost';toggleLostReason('act')}toast('اختاري سبب الرفض ونوع النشاط','info');return}
   const old=lead.status;lead.status=status;
-  renderLeadTable();
+  refreshLeadViews();
   await saveLeadQuick(lead);
   logStatusChange(lead,old,status);
   toast(lead.name+' ← '+status,'success');
@@ -2422,10 +2536,10 @@ async function saveQuickNote(id,ta){
   const d=new Date();const stamp=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
   const who=(typeof mySessionActor==='function'&&mySessionActor().name)||'';
   lead.notes=`[${stamp}${who?' · '+who:''}] ${txt}`+(lead.notes?'\n'+lead.notes:'');
-  ta.value='';
-  renderLeadTable();
-  await saveLeadQuick(lead);
+  ta.value='';delete _leadDraft[id];
   try{logActivity(lead,'note',txt)}catch(e){}
+  refreshLeadViews();
+  await saveLeadQuick(lead);
   toast('النوت اتحفظت — '+lead.name,'success');
 }
 
@@ -3867,6 +3981,8 @@ function applyReportData(d){
     STATE.snapshots=(d.snapshots||[]).filter(r=>r&&r[0]).map(r=>{let data={};try{data=JSON.parse(r[3]||'{}')}catch{}return{weekStart:String(r[0]),empId:String(r[1]||''),team:String(r[2]||''),data,approvedBy:String(r[4]||''),approvedAt:String(r[5]||'')}});
     STATE.settings={};(d.settings||[]).forEach(r=>{if(r&&r[0])STATE.settings[String(r[0])]=String(r[1]??'')});
     STATE.leadExtras=d.leadExtras||{};
+    STATE.samplesOk=Array.isArray(d.samples);
+    STATE.samples=(d.samples||[]).filter(r=>r&&r[0]).map(rowToSample);
   }
   applyLeadExtras();
 }
@@ -3899,6 +4015,7 @@ function persistReportCache(){
   c.snapshots=STATE.snapshots.map(s=>[s.weekStart,s.empId,s.team,JSON.stringify(s.data),s.approvedBy,s.approvedAt]);
   c.settings=Object.entries(STATE.settings).map(([k,v])=>[k,v]);
   c.leadExtras=STATE.leadExtras;
+  if(STATE.samplesOk)c.samples=STATE.samples.map(sampleToRow);
   LS.set('reportCache',c);
 }
 function setLeadExtra(lead,fields){
@@ -4274,6 +4391,10 @@ function rpCohort(emp,key){
 // متابعة الداتا القديمة: ليدز اتضافت قبل بداية الفترة واتعمل عليها أي حركة جوه الفترة
 function rpOldFollow(emp,key){
   const idx=rIdx(),p=perParse(key),s=p.s.getTime(),e=p.e.getTime(),inW=t=>t>=s&&t<e;
+  if(emp.role==='sales'){
+    const list=fuDone(emp.id,s,e).map(r=>{const H=(idx.hist.get(r.l.id)||[]).filter(x=>inW(x.t));return{l:r.l,items:r.items,how:'كومنت',moved:H.length?H[H.length-1].to:'',est:false}});
+    return{n:list.length,interested:list.filter(x=>INTERESTED_SET.includes(x.moved)).length,list};
+  }
   const list=[];
   for(const l of empLeads(emp)){
     const added=tms(l.added);if(isNaN(added)||added>=s)continue;
@@ -4307,8 +4428,14 @@ function rpLeadsNotesHTML(emp,key){
   const O=rpOldFollow(emp,key).list.map(x=>x.l);
   const row=l=>{const n=leadLastNote(l);return`<div class="rp-note-row"><div class="rp-note-top">${rpLeadLink(l,true)}${l.company?` <small>· ${escH(l.company)}</small>`:''}<span class="tag ${STATUS_TAG[l.status]||'tag-new'}">${escH(l.status)}</span></div>${n?`<div class="rp-note-txt">${escH(n.text)}${n.by?` <small>— ${escH(n.by)}${isNaN(n.t)?'':' · '+ago(new Date(n.t).toISOString())}</small>`:''}</div>`:'<div class="rp-note-txt rp-note-none">مفيش تعليق</div>'}</div>`};
   const block=(title,arr)=>arr.length?`<div class="rp-note-grp">${title} (${arr.length})</div>${arr.slice(0,8).map(row).join('')}${arr.length>8?`<details class="rp-more"><summary>عرض الباقي (${arr.length-8})</summary>${arr.slice(8).map(row).join('')}</details>`:''}`:'';
-  const body=block(`ليدز ${W.unit}`,L)+block('ليدز قديمة اتعملها متابعة',O);
-  return`<section class="rp-card"><h3 class="rp-h">الليدز وآخر تعليق</h3>${body||'<div class="rp-empty">مفيش ليدز '+W.cur+'</div>'}</section>`;
+  const body=block(`ليدز ${W.unit}`,L)+(emp.role==='sales'?'':block('ليدز قديمة اتعملها متابعة',O));
+  return`<section class="rp-card"><h3 class="rp-h">الليدز وآخر تعليق</h3>${body||'<div class="rp-empty">مفيش ليدز '+W.cur+'</div>'}</section>${emp.role==='sales'?rpFollowHTML(emp,key):''}`;
+}
+// كومنتات المتابعة في قسم لوحدها
+function rpFollowHTML(emp,key){
+  const O=rpOldFollow(emp,key);
+  const row=x=>`<div class="rp-note-row"><div class="rp-note-top">${rpLeadLink(x.l,true)}${x.l.country?` <small>· ${escH(x.l.country)}</small>`:''}<span class="tag ${STATUS_TAG[x.l.status]||'tag-new'}">${escH(x.l.status)}</span></div>${x.items.map(i=>`<div class="rp-note-txt">${escH(i.text)} <small>· ${fmtDateTime(new Date(i.t).toISOString())}</small></div>`).join('')}</div>`;
+  return`<section class="rp-card"><h3 class="rp-h">متابعة الداتا: تابع مع ${O.n} عميل</h3>${O.list.slice(0,10).map(row).join('')||`<div class="rp-empty">مفيش متابعات ${perW(key).cur}</div>`}${O.n>10?`<details class="rp-more"><summary>عرض الباقي (${O.n-10})</summary>${O.list.slice(10).map(row).join('')}</details>`:''}</section>`;
 }
 function rpBoxesHTML(emp,key,print){
   const C=rpCohort(emp,key),P=rpCohort(emp,wkShift(key,-1));
@@ -4526,6 +4653,228 @@ function saveReportSettings(){
   toast('اتحفظت الإعدادات','success');
 }
 
+// ═══ DATA TABS: الداتا الجديدة + متابعة الداتا ═══
+const FU_DAILY=50,ND_PER=30;
+let _ndPage=1,_leadDraft={},_fuMem={},_fuSynced=false,_fuView='todo',_fuEmp='';
+let _lbiSrc=null,_lbi=null;
+function leadsById(){if(_lbiSrc!==STATE.leads||!_lbi||_lbi.size!==STATE.leads.length){_lbiSrc=STATE.leads;_lbi=new Map(STATE.leads.map(l=>[l.id,l]))}return _lbi}
+function dayStart(t){const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()}
+function refreshLeadViews(){renderLeadTable();if(currentPage==='newdata')renderNewData();if(currentPage==='followup')renderFollowup()}
+// بعد المزامنة: منرسمش من جديد والموظف بيكتب
+function refreshDataTabs(){const a=document.activeElement;if(a&&a.tagName==='TEXTAREA'&&a.closest('.dt-note'))return;if(currentPage==='newdata')renderNewData();if(currentPage==='followup')renderFollowup()}
+// كل اللي الموظف كتبه (نوت أو كومنت) على داتا أقدم من يوم الكتابة. ده تعريف "المتابعة" في التاب والتقرير
+function fuDone(empId,s,e){
+  const by=leadsById(),m=new Map();
+  const add=(leadId,at,text)=>{
+    const t=tms(at),x=String(text||'').trim();if(!x||!(t>=s&&t<e))return;
+    const l=by.get(leadId);if(!l||(tms(l.added)||0)>=dayStart(t))return;
+    let r=m.get(leadId);if(!r)m.set(leadId,r={l,items:[],t:0});
+    r.items.push({t,text:x});if(t>r.t)r.t=t;
+  };
+  for(const a of STATE.activities)if(a.empId===empId)add(a.leadId,a.at,a.note);
+  for(const c of STATE.comments)if(c.authorId===empId)add(c.leadId,c.date,c.text);
+  const out=[...m.values()];out.forEach(r=>r.items.sort((a,b)=>a.t-b.t));
+  return out.sort((a,b)=>b.t-a.t);
+}
+// قايمة اليوم: أقدم 50 عميل محدش لمسهم. بتثبت طول اليوم، واللي ماتابعش بيرجع بكرة
+function fuList(empId){
+  const s0=dayStart(Date.now()),day=dkey(s0),k=empId+'|'+day,idx=rIdx(),by=leadsById();
+  const ok=l=>l&&l.salesEmp===empId&&!CLOSED_SET.includes(l.status);
+  let ids=_fuMem[k];
+  if(!ids){const c=LS.get('fuList_'+empId,null);ids=c&&c.day===day?c.ids:[]}
+  const list=ids.map(id=>by.get(id)).filter(l=>l&&l.salesEmp===empId);
+  if(list.length<FU_DAILY){
+    const phoneKey=l=>last8(digitsOnly(l.phone))||last8(digitsOnly(l.whatsapp))||'id'+l.id;
+    const touch=new Map(),pool=[];
+    for(const l of STATE.leads){
+      if(l.salesEmp!==empId)continue;
+      let t=0;const up=x=>{if(x<s0&&x>t)t=x};
+      up(tms(l.added));up(tms(l.assignedAt));up(tms(l.updated));
+      for(const m of[idx.acts,idx.hist,idx.coms])for(const x of m.get(l.id)||[])up(x.t);
+      const pk=phoneKey(l);if(t>(touch.get(pk)||0))touch.set(pk,t);
+      if(ok(l)&&(l.phone||l.whatsapp)&&(tms(l.added)||0)<s0&&!(tms(l.assignedAt)>=s0))pool.push([l,pk]);
+    }
+    const have=new Set(list.map(phoneKey));
+    pool.sort((a,b)=>(touch.get(a[1])||0)-(touch.get(b[1])||0));
+    for(const [l,pk] of pool){if(list.length>=FU_DAILY)break;if(have.has(pk))continue;have.add(pk);list.push(l)}
+  }
+  if(_fuSynced){_fuMem[k]=list.map(l=>l.id);LS.set('fuList_'+empId,{day,ids:_fuMem[k]})}
+  return list;
+}
+function dtRow(l,said){
+  const n=said?null:leadLastNote(l),p=l.phone||l.whatsapp||'',wa=digitsOnly(l.whatsapp||l.phone).replace(/^00/,''),id=escH(l.id);
+  return`<div class="dt-row"><div><div class="dt-name">${escH(l.name)}</div><div class="dt-meta">${escH([l.company,l.country].filter(Boolean).join(' · ')||'—')}</div><div class="dt-meta"><span class="smp-phone">${escH(p||l.email||'—')}</span></div><div class="dt-meta">${isAdmin()?escH(empName(l.salesEmp))+' · ':''}نزل ${fmtDate(l.added)}</div></div>
+  <div>${qsHTML(l)}${n?`<div class="dt-last">${escH(n.text.length>160?n.text.slice(0,160)+'...':n.text)}${isNaN(n.t)?'':` <small>· ${fmtDate(new Date(n.t))}</small>`}</div>`:said?'':'<div class="dt-last" style="color:var(--text3)">مفيش كومنتات قبل كده</div>'}</div>
+  <div>${said?said.map(x=>`<div class="dt-said">${escH(x.text)} <small>· ${fmtDateTime(new Date(x.t).toISOString())}</small></div>`).join(''):''}<div class="dt-note"><textarea dir="auto" rows="1" aria-label="كومنت على ${escH(l.name)}" placeholder="اكتب كومنت" oninput="_leadDraft['${id}']=this.value" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();saveQuickNote('${id}',this)}">${escH(_leadDraft[l.id]||'')}</textarea><button type="button" class="btn btn-gold btn-sm" onclick="saveQuickNote('${id}',this.parentElement.querySelector('textarea'))">حفظ</button>${wa?`<button type="button" class="btn btn-outline btn-sm" onclick="window.open('https://wa.me/${wa}')">واتساب</button>`:''}</div></div></div>`;
+}
+function hasNoteSince(l,s){const i=rIdx();return(i.acts.get(l.id)||[]).some(a=>a.t>=s&&a.note.trim())||(i.coms.get(l.id)||[]).some(c=>c.t>=s&&c.text.trim())}
+function ndDays(l){return[tms(l.added),tms(l.assignedAt)].filter(t=>!isNaN(t)).map(dkey)}
+function ndShift(n){const el=document.getElementById('nd-day');el.value=dkey(addDays(pDate(el.value||dkey(new Date())),n));_ndPage=1;renderNewData()}
+function ndGo(d){document.getElementById('nd-day').value=d;_ndPage=1;renderNewData()}
+function renderNewData(){
+  const el=document.getElementById('nd-day'),today=dkey(new Date());if(!el.value)el.value=today;
+  const day=el.value,s=pDate(day).getTime();
+  if(isAdmin())smpFill('nd-emp','كل المبيعات',STATE.employees.filter(e=>e.role==='sales').map(e=>[e.id,e.name]));
+  const emp=isAdmin()?document.getElementById('nd-emp').value:'',st=document.getElementById('nd-state').value;
+  const mine=getMyLeads(STATE.leads).filter(l=>!emp||l.salesEmp===emp);
+  const all=mine.filter(l=>ndDays(l).includes(day)),done=new Set(all.filter(l=>hasNoteSince(l,s)).map(l=>l.id));
+  const list=all.filter(l=>!st||(st==='done')===done.has(l.id)).sort((a,b)=>(done.has(a.id)-done.has(b.id))||(tms(b.added)||0)-(tms(a.added)||0));
+  document.getElementById('nd-sum').innerHTML=all.length?`${day===today?'نزل النهارده':'نزل يوم '+fmtDate(pDate(day))} <b>${all.length}</b> عميل، اتكتب كومنت على <b>${done.size}</b> وفاضل <b>${all.length-done.size}</b>`:'';
+  let empty='مفيش عملاء بالفلتر ده';
+  if(!all.length){
+    let last='';for(const l of mine)for(const d of ndDays(l))if(d<day&&d>last)last=d;
+    empty=`مفيش داتا جديدة ${day===today?'نزلت النهارده':'في اليوم ده'}${last?`<div style="margin-top:12px"><button class="btn btn-outline btn-sm" onclick="ndGo('${last}')">آخر داتا نزلت: ${fmtDate(pDate(last))}</button></div>`:''}`;
+  }
+  const pages=Math.max(1,Math.ceil(list.length/ND_PER));if(_ndPage>pages)_ndPage=pages;
+  document.getElementById('nd-list').innerHTML=list.slice((_ndPage-1)*ND_PER,_ndPage*ND_PER).map(l=>dtRow(l)).join('')||`<div class="dt-empty">${empty}</div>`;
+  document.getElementById('nd-pages').innerHTML=pages>1?`<button class="btn btn-outline btn-xs" ${_ndPage<=1?'disabled':''} onclick="_ndPage--;renderNewData()">السابق</button><span style="font-size:12px;color:var(--text2);padding:0 8px;align-self:center">${_ndPage} / ${pages}</span><button class="btn btn-outline btn-xs" ${_ndPage>=pages?'disabled':''} onclick="_ndPage++;renderNewData()">التالي</button>`:'';
+}
+function renderFollowup(){
+  const s=dayStart(Date.now()),e=addDays(new Date(s),1).getTime(),body=document.getElementById('fu-body');
+  let empId=SESSION.empId;
+  if(isAdmin()){
+    const sales=STATE.employees.filter(x=>x.role==='sales'&&x.status!=='inactive');
+    if(!sales.some(x=>x.id===_fuEmp))_fuEmp=sales.length?sales[0].id:'';empId=_fuEmp;
+    document.getElementById('fu-team').innerHTML=`<div class="table-wrap"><table><thead><tr><th>الموظف</th><th>تابع النهارده</th><th>فاضل من القايمة</th><th></th></tr></thead><tbody>${sales.map(x=>{const d=fuDone(x.id,s,e),ids=new Set(d.map(r=>r.l.id)),left=fuList(x.id).filter(l=>!ids.has(l.id)&&!CLOSED_SET.includes(l.status)).length;return`<tr><td style="font-weight:600;color:var(--text)">${escH(x.name)}</td><td>${d.length}</td><td>${left}</td><td><button class="btn ${x.id===_fuEmp?'btn-gold':'btn-outline'} btn-xs" onclick="_fuEmp='${escH(x.id)}';renderFollowup()">عرض</button></td></tr>`}).join('')||'<tr><td colspan="4" class="table-empty">مفيش موظفين مبيعات</td></tr>'}</tbody></table></div>`;
+  }
+  if(!empId){body.innerHTML='';return}
+  const done=fuDone(empId,s,e),ids=new Set(done.map(r=>r.l.id)),todo=fuList(empId).filter(l=>!ids.has(l.id)&&!CLOSED_SET.includes(l.status));
+  const total=done.length+todo.length,tab=(v,l,n)=>`<button type="button" class="itab ${_fuView===v?'active':''}" onclick="_fuView='${v}';renderFollowup()">${l} (${n})</button>`;
+  body.innerHTML=`<div class="dt-sum" style="margin-bottom:0">${isAdmin()?`<b>${escH(empName(empId))}</b>: `:''}تابع النهارده مع <b>${done.length}</b> وفاضل <b>${todo.length}</b></div><div class="fu-prog"><i style="width:${total?Math.round(done.length/total*100):0}%"></i></div>
+  <div class="interested-tabs">${tab('todo','المطلوب متابعتهم',todo.length)}${tab('done','تمت المتابعة',done.length)}</div>
+  <div class="dt-list">${_fuView==='done'?done.map(r=>dtRow(r.l,r.items)).join('')||'<div class="dt-empty">لسه مفيش متابعات النهارده. أول ما يتكتب كومنت على عميل هيظهر هنا.</div>':todo.map(l=>dtRow(l)).join('')||`<div class="dt-empty">${done.length?'خلصت قايمة النهارده':'مفيش داتا قديمة محتاجة متابعة'}</div>`}</div>`;
+}
+
+// ═══ SAMPLES (عينات العملاء) ═══
+const SMP_STATUS={received:['وصلت','tag-active'],sent:['في الطريق','tag-medium'],missing:['محتاجة تفاصيل','tag-noresponse']};
+const SMP_PER=25;
+let _smpPage=1,_smpId=null,_smpLeadId=null,_smpItems=[],_smpNewId=null;
+function rowToSample(r){return{id:String(r[0]),leadId:String(r[1]||''),leadName:String(r[2]||''),country:String(r[3]||''),phone:String(r[4]||''),items:String(r[5]||'').split('|').map(x=>x.trim()).filter(Boolean),status:String(r[6]||'sent'),sentAt:String(r[7]||'').slice(0,10),receivedAt:String(r[8]||'').slice(0,10),note:String(r[9]||''),byId:String(r[10]||''),byName:String(r[11]||''),team:String(r[12]||'tanta'),updatedAt:String(r[13]||'')}}
+function sampleToRow(s){return[s.id,s.leadId,s.leadName,s.country,s.phone,s.items.join(' | '),s.status,s.sentAt,s.receivedAt,s.note,s.byId,s.byName,s.team,s.updatedAt]}
+// كل موظف بيشوف عينات عملاءه (واللي سجّلها بنفسه)، والأدمن بيشوف الكل
+function smpAll(){
+  const byId=new Map(STATE.leads.map(l=>[l.id,l])),has=new Set(),out=[];
+  for(const s of STATE.samples){
+    has.add(s.leadId);
+    const l=byId.get(s.leadId);
+    if(!isAdmin()&&!(l&&(l.salesEmp===SESSION.empId||l.socialEmp===SESSION.empId))&&s.byId!==SESSION.empId)continue;
+    out.push({s,id:s.id,leadId:s.leadId,name:l?l.name:s.leadName,company:l?l.company:'',country:l?l.country:s.country,phone:l?(l.phone||l.whatsapp):s.phone,salesEmp:l?l.salesEmp:'',items:s.items,status:s.status,date:(s.status==='received'&&s.receivedAt)||s.sentAt});
+  }
+  // عملاء متعلّم عليهم "عينة" من قبل ومفيش أصناف متسجلة
+  for(const l of getMyLeads(STATE.leads))if(l.samples==='yes'&&!has.has(l.id))out.push({s:null,id:'',leadId:l.id,name:l.name,company:l.company,country:l.country,phone:l.phone||l.whatsapp,salesEmp:l.salesEmp,items:[],status:'missing',date:''});
+  return out.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+}
+function smpFiltered(){
+  const v=id=>document.getElementById(id)?.value||'';
+  const q=v('smp-q').trim().toLowerCase(),st=v('smp-f-status'),c=v('smp-f-country'),e=isAdmin()?v('smp-f-emp'):'',from=v('smp-from'),to=v('smp-to');
+  return smpAll().filter(x=>(!st||x.status===st)&&(!c||x.country===c)&&(!e||x.salesEmp===e)&&(!from||(x.date&&x.date>=from))&&(!to||(x.date&&x.date<=to))&&(!q||[x.name,x.company,x.phone,x.items.join(' ')].join(' ').toLowerCase().includes(q)));
+}
+function smpClear(){['smp-q','smp-f-status','smp-f-country','smp-f-emp','smp-from','smp-to'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=''});_smpPage=1;renderSamples()}
+function smpFill(id,first,opts){const el=document.getElementById(id);if(!el)return;const cur=el.value;el.innerHTML=`<option value="">${first}</option>`+opts.map(([v,l])=>`<option value="${escH(v)}">${escH(l)}</option>`).join('');el.value=opts.some(o=>o[0]===cur)?cur:''}
+function renderSamples(){
+  const all=smpAll();
+  smpFill('smp-f-country','كل البلاد',[...new Set(all.map(x=>x.country).filter(Boolean))].sort().map(c=>[c,c]));
+  smpFill('smp-f-emp','كل المبيعات',[...new Set(all.map(x=>x.salesEmp).filter(Boolean))].map(id=>[id,empName(id)]));
+  const rec=all.filter(x=>x.status==='received'),cnt=s=>all.filter(x=>x.status===s).length;
+  document.getElementById('smp-kpis').innerHTML=[['عملاء وصلتلهم عينات',new Set(rec.map(x=>x.leadId)).size],['شحنات وصلت',rec.length],['في الطريق',cnt('sent')],['محتاجة تفاصيل',cnt('missing')]].map(([l,n])=>`<div class="kpi-card"><div class="kpi-label">${l}</div><div class="kpi-value">${n}</div></div>`).join('');
+  const list=smpFiltered(),pages=Math.max(1,Math.ceil(list.length/SMP_PER));if(_smpPage>pages)_smpPage=1;
+  document.getElementById('smp-tbody').innerHTML=list.slice((_smpPage-1)*SMP_PER,_smpPage*SMP_PER).map(x=>{
+    const st=SMP_STATUS[x.status]||SMP_STATUS.sent,can=x.s&&(isAdmin()||x.s.byId===SESSION.empId);
+    const act=!x.s?`<button class="btn btn-outline btn-xs" onclick="openSample('','${escH(x.leadId)}')">سجّل الأصناف</button>`:`${x.status==='sent'?`<button class="btn btn-success btn-xs" onclick="smpArrived('${escH(x.id)}')">وصلت</button>`:''}<button class="btn btn-outline btn-xs" onclick="openSample('${escH(x.id)}')">تعديل</button>${can?`<button class="btn btn-danger btn-xs" onclick="deleteSample('${escH(x.id)}')">مسح</button>`:''}`;
+    return`<tr><td><div style="font-weight:600;color:var(--text)">${escH(x.name)}</div>${x.company?`<div style="font-size:11.5px;color:var(--text3)">${escH(x.company)}</div>`:''}</td><td>${escH(x.country||'—')}</td><td><span class="smp-phone">${escH(x.phone||'—')}</span></td><td><div class="smp-items">${x.items.map(i=>`<span class="smp-chip">${escH(i)}</span>`).join('')||'—'}</div>${x.s&&x.s.note?`<div style="font-size:11.5px;color:var(--text3);margin-top:4px">${escH(x.s.note)}</div>`:''}</td><td><span class="tag ${st[1]}">${st[0]}</span></td><td style="white-space:nowrap">${x.date?fmtDate(x.date):'—'}</td><td>${escH(x.salesEmp?empName(x.salesEmp):'—')}</td><td><div style="display:flex;gap:4px">${act}</div></td></tr>`}).join('')||`<tr><td colspan="8" class="table-empty">مفيش عينات متسجلة. دوس "تسجيل عينة" عشان تبدأ.</td></tr>`;
+  document.getElementById('smp-count').textContent=`${list.length} سجل`;
+  document.getElementById('smp-pages').innerHTML=pages>1?`<button class="btn btn-outline btn-xs" ${_smpPage<=1?'disabled':''} onclick="_smpPage--;renderSamples()">السابق</button><span style="font-size:12px;color:var(--text2);padding:0 8px;align-self:center">${_smpPage} / ${pages}</span><button class="btn btn-outline btn-xs" ${_smpPage>=pages?'disabled':''} onclick="_smpPage++;renderSamples()">التالي</button>`:'';
+}
+function smpToday(){const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function openSample(id,leadId){
+  const s=id?STATE.samples.find(x=>x.id===id):null;if(id&&!s)return;
+  _smpId=s?s.id:null;_smpNewId=s?null:'SMP-'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,6).toUpperCase();
+  _smpItems=s?[...s.items]:[];
+  document.getElementById('smp-m-title').textContent=s?'تعديل العينة':'تسجيل عينة';
+  const q=document.getElementById('smp-lead-q');q.value='';q.disabled=!!s;
+  document.getElementById('smp-item').value='';
+  document.getElementById('smp-status').value=s?s.status:'sent';
+  document.getElementById('smp-sent').value=s?s.sentAt:smpToday();
+  document.getElementById('smp-received').value=s?s.receivedAt:'';
+  document.getElementById('smp-note').value=s?s.note:'';
+  document.getElementById('smp-items-list').innerHTML=[...new Set(STATE.samples.flatMap(x=>x.items))].sort().map(i=>`<option value="${escH(i)}">`).join('');
+  document.getElementById('smp-lead-dd').style.display='none';
+  smpPick(s?s.leadId:(leadId||''),s);smpDrawItems();smpStatusUI();openModal('sample-modal');
+}
+function smpSuggest(){
+  _smpLeadId=null;document.getElementById('smp-lead-info').textContent='';
+  const q=document.getElementById('smp-lead-q').value.trim().toLowerCase(),d=q.replace(/[^\d]/g,'').replace(/^0+/,''),dd=document.getElementById('smp-lead-dd');
+  if(q.length<2){dd.style.display='none';return}
+  const hits=[];for(const l of getMyLeads(STATE.leads)){if((l.name+' '+(l.company||'')).toLowerCase().includes(q)||(d.length>=4&&((l.phone||'').includes(d)||(l.whatsapp||'').includes(d)))){hits.push(l);if(hits.length>=8)break}}
+  dd.innerHTML=hits.map(l=>`<div onmousedown="smpPick('${escH(l.id)}')">${escH(l.name)} <small>${escH([l.company,l.country].filter(Boolean).join(' · '))} <span class="smp-phone">${escH(l.phone||'')}</span></small></div>`).join('')||'<div style="cursor:default;color:var(--text3)">مفيش عميل بالاسم أو الرقم ده</div>';
+  dd.style.display='block';
+}
+function smpPick(id,s){
+  const l=STATE.leads.find(x=>x.id===id);_smpLeadId=l||s?id:null;
+  const o=l||(s?{name:s.leadName,country:s.country,phone:s.phone}:null);
+  if(o)document.getElementById('smp-lead-q').value=o.name;
+  document.getElementById('smp-lead-info').innerHTML=o?`${escH(o.country||'—')} · <span class="smp-phone">${escH(o.phone||o.whatsapp||'—')}</span>`:'';
+  document.getElementById('smp-lead-dd').style.display='none';
+}
+function smpAddItem(){
+  const el=document.getElementById('smp-item');
+  el.value.split(/[|،,\n]/).map(x=>x.trim()).filter(Boolean).forEach(x=>{if(!_smpItems.includes(x))_smpItems.push(x)});
+  el.value='';el.focus();smpDrawItems();
+}
+function smpDrawItems(){document.getElementById('smp-items').innerHTML=_smpItems.map((x,i)=>`<span class="smp-chip">${escH(x)}<button type="button" aria-label="شيل" onclick="_smpItems.splice(${i},1);smpDrawItems()">&times;</button></span>`).join('')}
+function smpStatusUI(){const r=document.getElementById('smp-status').value==='received',f=document.getElementById('smp-received');document.getElementById('smp-rec-wrap').style.display=r?'':'none';if(r&&!f.value)f.value=smpToday()}
+async function smpSend(s){
+  if(!STATE.samplesOk){toast('العينات محتاجة تحديث Apps Script الأول، أو اعمل Sync','error');return false}
+  let res=null;try{res=await gsPostRead({action:'saveSample',row:sampleToRow(s)})}catch(e){}
+  if(!res||!res.ok){toast('العينة متحفظتش، جرّب تاني','error');return false}
+  const i=STATE.samples.findIndex(x=>x.id===s.id);if(i>=0)STATE.samples[i]=s;else STATE.samples.unshift(s);
+  const l=STATE.leads.find(x=>x.id===s.leadId);if(l)l.samples='yes';
+  persistReportCache();return true;
+}
+async function saveSample(){
+  if(document.getElementById('smp-item').value.trim())smpAddItem();
+  if(!_smpLeadId){toast('اختار العميل من القائمة','error');return}
+  if(!_smpItems.length){toast('ضيف صنف واحد على الأقل','error');return}
+  const old=_smpId?STATE.samples.find(x=>x.id===_smpId):null,l=STATE.leads.find(x=>x.id===_smpLeadId),v=id=>document.getElementById(id).value;
+  const st=v('smp-status'),sent=v('smp-sent'),rec=st==='received'?v('smp-received'):'';
+  if(sent&&rec&&rec<sent){toast('تاريخ الوصول قبل تاريخ الإرسال','error');return}
+  const s={id:old?old.id:_smpNewId,leadId:_smpLeadId,leadName:l?l.name:old.leadName,country:l?l.country:old.country,phone:l?(l.phone||l.whatsapp):old.phone,items:[..._smpItems],status:st,sentAt:sent,receivedAt:rec,note:v('smp-note').trim(),byId:old?old.byId:(SESSION.empId||'admin'),byName:old?old.byName:SESSION.user,team:l?leadBranch(l):old.team,updatedAt:new Date().toISOString()};
+  const btn=document.getElementById('smp-save');btn.disabled=true;btn.textContent='بيتحفظ...';
+  try{if(await smpSend(s)){closeModal('sample-modal');toast('اتحفظت عينة '+escH(s.leadName),'success');renderSamples()}}
+  finally{btn.disabled=false;btn.textContent='حفظ'}
+}
+async function smpArrived(id){const s=STATE.samples.find(x=>x.id===id);if(!s)return;if(await smpSend({...s,status:'received',receivedAt:smpToday(),updatedAt:new Date().toISOString()})){toast('اتسجلت إنها وصلت','success');renderSamples()}}
+function deleteSample(id){
+  const s=STATE.samples.find(x=>x.id===id);if(!s||!(isAdmin()||s.byId===SESSION.empId))return;
+  confirmDialog('مسح العينة','هيتمسح سجل العينة بتاع '+s.leadName+' نهائيًا.',async()=>{
+    let res=null;try{res=await gsPostRead({action:'deleteSample',id,branch:s.team})}catch(e){}
+    if(!res||!res.ok){toast('متمسحتش، جرّب تاني','error');return}
+    STATE.samples=STATE.samples.filter(x=>x.id!==id);
+    if(!STATE.samples.some(x=>x.leadId===s.leadId)){const l=STATE.leads.find(x=>x.id===s.leadId);if(l)l.samples='no'}
+    persistReportCache();toast('اتمسحت','success');renderSamples();
+  });
+}
+// التقرير: صف لكل عميل، وفيه كل الأصناف اللي وصلتله (حسب الفلاتر المختارة)
+function smpReport(){
+  const m=new Map(),list=smpFiltered();
+  for(const x of list){if(x.status!=='received')continue;let c=m.get(x.leadId);if(!c)m.set(x.leadId,c={name:x.name,company:x.company,country:x.country,phone:x.phone,items:[],date:x.date});x.items.forEach(i=>{if(!c.items.includes(i))c.items.push(i)});if(x.date>c.date)c.date=x.date}
+  return{rows:[...m.values()].sort((a,b)=>(a.country||'').localeCompare(b.country||'')||a.name.localeCompare(b.name)),sent:list.filter(x=>x.status==='sent').length};
+}
+function smpPrint(){
+  const r=smpReport();if(!r.rows.length){toast('مفيش عينات وصلت في الفلاتر دي','error');return}
+  const v=id=>document.getElementById(id).value,from=v('smp-from'),to=v('smp-to');
+  const per=from||to?`${from?'من '+fmtDate(from):''} ${to?'إلى '+fmtDate(to):''}`.trim():'كل الفترات';
+  const extra=[v('smp-f-country'),isAdmin()&&v('smp-f-emp')?empName(v('smp-f-emp')):'',v('smp-q')?'بحث: '+v('smp-q'):''].filter(Boolean).join(' · ');
+  rpOpenPrint('تقرير العينات',`<style>table{break-inside:auto}tr{break-inside:avoid}thead{display:table-header-group}table{font-size:11.5px}th,td{padding:5px 8px}td.ph{direction:ltr;text-align:right;white-space:nowrap}</style><div class="hd"><div class="brand"><div class="logo">EG</div><div><b>EgyGulf Foods</b><small>CRM · عينات العملاء</small></div></div><div class="ttl"><h1>تقرير العينات</h1><div class="per">${per}</div></div></div><div class="who"><span>عدد العملاء: <b>${r.rows.length}</b></span>${extra?`<span>${escH(extra)}</span>`:''}<span>تاريخ التقرير: <b>${fmtDate(new Date())}</b></span></div><table><thead><tr><th class="c">م</th><th>اسم العميل</th><th>البلد</th><th>الرقم</th><th>العينات اللي وصلتله</th></tr></thead><tbody>${r.rows.map((c,i)=>`<tr><td class="c">${i+1}</td><td><b>${escH(c.name)}</b>${c.company?` · ${escH(c.company)}`:''}</td><td>${escH(c.country||'—')}</td><td class="ph">${escH(c.phone||'—')}</td><td>${escH(c.items.join('، '))}</td></tr>`).join('')}</tbody></table>${r.sent?`<div class="muted">فيه ${r.sent} شحنة لسه في الطريق ومش داخلة في التقرير.</div>`:''}`);
+}
+function smpExport(){
+  const r=smpReport();if(!r.rows.length){toast('مفيش عينات وصلت في الفلاتر دي','error');return}
+  // علامة = أو + في الأول ممكن Excel يعتبرها معادلة، والرقم بيتكتب كنص عشان الأصفار متضيعش
+  const q=x=>{let t=String(x??'');if(/^[=+\-@]/.test(t))t="'"+t;return'"'+t.replace(/"/g,'""')+'"'};
+  const rows=[['م','اسم العميل','الشركة','البلد','الرقم','العينات اللي وصلتله','تاريخ آخر وصول'].map(q),...r.rows.map((c,i)=>[i+1,q(c.name),q(c.company),q(c.country),c.phone?`"=""${String(c.phone).replace(/[^\d+]/g,'')}"""`:'""',q(c.items.join('، ')),q(c.date?fmtDate(c.date):'')])];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(x=>x.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8;'}));a.download='EgyGulf_Samples_'+smpToday()+'.csv';a.click();
+}
+
 // ═══ PRINT / PDF & WHATSAPP ═══
 // ═══ PRINT / PDF — مستند مستقل ومنظم (A4، خلفية بيضا، RTL) ═══
 const RP_PRINT_CSS=`
@@ -4607,6 +4956,10 @@ function pdTags(key,M,snap){
   if(!STATE.addonOk)t.push('<span class="tag t-red">سجل النشاط مش متوصل بالشيت — الأرقام تقديرية</span>');
   return t;
 }
+function rpFollowDoc(emp,key){
+  const O=rpOldFollow(emp,key);
+  return`<h2>متابعة الداتا: تابع مع ${O.n} عميل</h2>`+(O.n?`<style>table{break-inside:auto}tr{break-inside:avoid}</style><table><thead><tr><th class="c" style="width:22px">#</th><th>العميل</th><th>البلد</th><th>الحالة</th><th style="width:50%">كومنتات المتابعة</th></tr></thead><tbody>${O.list.map((x,i)=>`<tr><td class="c">${i+1}</td><td><b>${escH(x.l.name)}</b></td><td>${escH(x.l.country||'—')}</td><td>${escH(x.l.status)}</td><td>${x.items.map(c=>`${escH(c.text)} <span class="muted">· ${fmtDateTime(new Date(c.t).toISOString())}</span>`).join('<br>')}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">مفيش متابعات</div>');
+}
 function rpPrintEmpDoc(emp,key,withAppendix){
   const M=computeEmpWeek(emp,key,{lists:true}),L=M.lists;
   const snap=findSnapshot(emp.id,key);if(snap&&snap.data&&snap.data.contacted!==undefined)Object.assign(M,snap.data);
@@ -4622,7 +4975,7 @@ function rpPrintEmpDoc(emp,key,withAppendix){
    const NL=empLeads(emp).filter(l=>{const t=tms(l.added);return t>=ps&&t<pe}).sort((a,b)=>rank(a)-rank(b));
    const OL=rpOldFollow(emp,key).list.map(x=>x.l);
    const tbl=(title,arr)=>`<h2>${title} (${arr.length})</h2>`+(arr.length?`<table><thead><tr><th class="c" style="width:22px">#</th><th>العميل</th><th>الشركة</th><th>البلد</th><th>الحالة</th><th style="width:40%">آخر تعليق</th></tr></thead><tbody>${arr.map((l,i)=>{const n=leadLastNote(l);return`<tr><td class="c">${i+1}</td><td><b>${escH(l.name)}</b></td><td>${escH(l.company||'—')}</td><td>${escH(l.country||'—')}</td><td>${escH(l.status)}</td><td>${n?escH(n.text)+(n.by?` <span class="muted">— ${escH(n.by)}${isNaN(n.t)?'':' · '+fmtDate(new Date(n.t))}</span>`:''):'<span class="flat">مفيش تعليق</span>'}</td></tr>`}).join('')}</tbody></table>`:'<div class="empty">مفيش</div>');
-   h+=tbl(`ليدز ${W.unit}`,NL)+tbl('ليدز قديمة اتعملها متابعة',OL);}
+   h+=tbl(`ليدز ${W.unit}`,NL)+(social?tbl('ليدز قديمة اتعملها متابعة',OL):rpFollowDoc(emp,key));}
   if(!withAppendix)return h+pdFoot();
   // 1. الملخص
   const sum=rpSummary(emp,key,M,P);

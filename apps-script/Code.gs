@@ -436,7 +436,9 @@ var RA_SHEETS = {
   StatusHistory:   ['id', 'leadId', 'from', 'to', 'at', 'byId', 'byName', 'team'],
   Targets:         ['empId', 'contacts', 'interested', 'quotes', 'updatedAt'],
   WeeklySnapshots: ['weekStart', 'empId', 'team', 'dataJson', 'approvedBy', 'approvedAt'],
-  Settings:        ['key', 'value']
+  Settings:        ['key', 'value'],
+  // العينات: كل صف = شحنة عينات لعميل، والأصناف مفصولة بـ |
+  Samples:         ['id', 'leadId', 'leadName', 'country', 'phone', 'items', 'status', 'sentAt', 'receivedAt', 'note', 'byId', 'byName', 'team', 'updatedAt']
 };
 var RA_LEAD_EXTRA_COLS = ['lastActivityAt', 'lostReason', 'quantity', 'assignedAt'];
 
@@ -459,7 +461,9 @@ function raHandlePost(e) {
     setLeadExtra: raSetLeadExtra,
     setTarget: raSetTarget,
     saveSnapshots: raSaveSnapshots,
-    setSetting: raSetSetting
+    setSetting: raSetSetting,
+    saveSample: raSaveSample,
+    deleteSample: raDeleteSample
   };
   var fn = handlers[body.action];
   if (!fn) return null; // مش action بتاعنا — سيب Code.gs يتعامل معاه
@@ -480,12 +484,13 @@ function raHandlePost(e) {
 // ═══ READ ═══
 function raGetReportData() {
   var ss = raSS();
-  var out = { ok: true, addon: RA_VERSION, activities: [], statusHistory: [], targets: [], snapshots: [], settings: [], leadExtras: {} };
+  var out = { ok: true, addon: RA_VERSION, activities: [], statusHistory: [], targets: [], snapshots: [], settings: [], samples: [], leadExtras: {} };
   out.activities = raReadRows(raEnsureSheet(ss, 'Activities'));
   out.statusHistory = raReadRows(raEnsureSheet(ss, 'StatusHistory'));
   out.targets = raReadRows(raEnsureSheet(ss, 'Targets'));
   out.snapshots = raReadRows(raEnsureSheet(ss, 'WeeklySnapshots'));
   out.settings = raReadRows(raEnsureSheet(ss, 'Settings'));
+  out.samples = raReadRows(raEnsureSheet(ss, 'Samples'));
   ['tanta', 'cairo'].forEach(function (branch) {
     var sh = raLeadSheet(ss, branch);
     if (!sh || sh.getLastRow() < 2) return;
@@ -539,6 +544,40 @@ function raSaveSnapshots(b) {
 
 function raSetSetting(b) {
   raUpsert(raEnsureSheet(raSS(), 'Settings'), function (row) { return String(row[0]) === String(b.key); }, [b.key, String(b.value)]);
+}
+
+// ═══ SAMPLES ═══
+function raSaveSample(b) {
+  var r = b.row || [];
+  if (!r[0] || !r[1]) throw new Error('missing sample id');
+  raUpsert(raEnsureSheet(raSS(), 'Samples'), function (row) { return String(row[0]) === String(r[0]); }, r);
+  raSetSampleFlag(r[12], r[1], 'yes');
+}
+
+function raDeleteSample(b) {
+  var sh = raEnsureSheet(raSS(), 'Samples');
+  var last = sh.getLastRow();
+  if (last < 2) return;
+  var ids = sh.getRange(2, 1, last - 1, 2).getValues();
+  var leadId = '', left = 0;
+  for (var i = ids.length - 1; i >= 0; i--) {
+    if (String(ids[i][0]) === String(b.id)) { leadId = String(ids[i][1]); sh.deleteRow(i + 2); ids.splice(i, 1); break; }
+  }
+  if (!leadId) return;
+  ids.forEach(function (x) { if (String(x[1]) === leadId) left++; });
+  if (!left) raSetSampleFlag(b.branch, leadId, 'no');
+}
+
+// بيحدّث عمود Samples بس في صف العميل، من غير ما يلمس باقي بياناته
+function raSetSampleFlag(branch, id, value) {
+  var sh = raLeadSheet(raSS(), branch);
+  if (!sh || sh.getLastRow() < 2) return;
+  var col = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(function (h) { return String(h).trim(); }).indexOf('Samples') + 1;
+  if (!col) return;
+  var found = sh.getRange(1, 1, sh.getLastRow(), 1).createTextFinder(String(id)).matchEntireCell(true).findNext();
+  if (!found || found.getRow() < 2) return;
+  sh.getRange(found.getRow(), col).setValue(value);
+  if (typeof invalidateGetAllCache === 'function') invalidateGetAllCache();
 }
 
 // ═══ HELPERS ═══
